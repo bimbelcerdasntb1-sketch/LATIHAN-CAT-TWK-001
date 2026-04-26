@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIMBEL CERDAS NTB - Portal Digital</title>
+    <style>
+        :root {
+            --black: #000000;
+            --gold: #b8860b;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--white); /* Background Putih Sesuai Request */
+            color: var(--black);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        /* Header Baru: Hitam, Gold, Putih */
+        header {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 5px solid var(--gold);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            color: var(--white);
+        }
+
+        header span {
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid #ddd;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .card h2 {
+            margin-bottom: 1.5rem;
+            color: var(--black);
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        /* Input & Button */
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            text-align: center;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        input:focus {
+            border-color: var(--gold);
+            outline: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--black);
+            color: var(--white);
+            border: 2px solid var(--gold);
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background-color: var(--gold);
+            color: var(--black);
+        }
+
+        /* Menu Section */
+        #menu-section { display: none; }
+        
+        .menu-link {
+            display: block;
+            padding: 15px;
+            margin: 10px 0;
+            background: var(--light-gray);
+            color: var(--black);
+            text-decoration: none;
+            border-radius: 8px;
+            border-left: 5px solid var(--gold);
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .menu-link:hover {
+            background: #eee;
+            transform: translateX(5px);
+        }
+
+        /* Expired Overlay */
+        #expired-msg {
+            display: none;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--white); flex-direction: column;
+            justify-content: center; align-items: center; z-index: 2000;
+        }
+
+        footer {
+            padding: 15px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>BIMBEL <span>CERDAS</span> NTB</h1>
+        <div style="font-size: 0.8rem; border: 1px solid var(--gold); padding: 5px 10px; border-radius: 20px;">
+            PORTAL CAT
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div id="auth-card" class="card">
+            
+            <div id="login-section">
+                <h2>Akses Terbatas</h2>
+                <input type="password" id="passInput" placeholder="Masukkan Password">
+                <button class="btn" onclick="checkAuth()">Buka Menu</button>
+                <p id="err-msg" style="color: red; font-size: 0.8rem; margin-top: 10px; display: none;">Password salah!</p>
+            </div>
+
+            <div id="menu-section">
+                <h2>Pilih Simulasi</h2>
+                <a href="t.html" class="menu-link">CAT TWK 1</a>                
+                <button onclick="logout()" style="margin-top: 20px; background: none; border: none; color: #999; cursor: pointer; text-decoration: underline;">Keluar</button>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="expired-msg">
+        <h1 style="color: var(--gold);">MASA BERLAKU HABIS</h1>
+        <p>Akses 6 bulan telah berakhir. Silakan hubungi admin.</p>
+    </div>
+
+    <footer>
+        &copy; 2026 Persona Research & Consulting | Berlaku hingga 27 Oktober 2026
+    </footer>
+
+    <script>
+        const PASSWORD_AKSES = "cerdas1";
+        const TANGGAL_EXPIRED = new Date("2026-10-27T23:59:59");
+
+        window.onload = function() {
+            if (new Date() > TANGGAL_EXPIRED) {
+                document.getElementById('auth-card').style.display = 'none';
+                document.getElementById('expired-msg').style.display = 'flex';
+            } else {
+                if (sessionStorage.getItem("isLoggedIn") === "true") {
+                    showMenu();
+                }
+            }
+        };
+
+        function checkAuth() {
+            const val = document.getElementById('passInput').value;
+            if (val === PASSWORD_AKSES) {
+                sessionStorage.setItem("isLoggedIn", "true");
+                showMenu();
+            } else {
+                document.getElementById('err-msg').style.display = 'block';
+                document.getElementById('passInput').value = "";
+            }
+        }
+
+        function showMenu() {
+            document.getElementById('login-section').style.display = 'none';
+            document.getElementById('menu-section').style.display = 'block';
+        }
+
+        function logout() {
+            sessionStorage.removeItem("isLoggedIn");
+            location.reload();
+        }
+    </script>
+</body>
+</html>
