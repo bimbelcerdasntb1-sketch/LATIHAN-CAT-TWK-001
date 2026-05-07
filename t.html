@@ -464,13 +464,13 @@
         isFinished = true;
         clearInterval(timerInterval);
 
-        let total = 0;
+        let totalPoin = 0; 
         let reviewHtml = "";
         
         rawData.forEach((item, idx) => {
             let ans = answers[idx];
             let isCorrect = (ans !== undefined && item.opts[ans].s === 5);
-            if(isCorrect) total += 5;
+            if(isCorrect) totalPoin += 5;
             
             reviewHtml += `<div class="card" style="text-align:left; margin-bottom:10px; border-left:5px solid ${isCorrect?'green':'red'}">
                 <b>No ${idx+1}:</b> ${isCorrect?'Benar':'Salah/Kosong'}<br>
@@ -478,13 +478,16 @@
             </div>`;
         });
 
+        // Logika pembagian 1.3
+        let skorAkhir = (totalPoin / 1.3).toFixed(1);
+
         document.getElementById('quiz-screen').style.display = 'none';
         document.getElementById('result-screen').style.display = 'block';
-        document.getElementById('final-score').innerText = total;
+        document.getElementById('final-score').innerText = skorAkhir;
         document.getElementById('display-name').innerText = document.getElementById('userName').value.toUpperCase();
         document.getElementById('review-area').innerHTML = reviewHtml;
         window.scrollTo(0,0);
-        sendToSheet(total);
+        sendToSheet(skorAkhir);
     }
 
     function sendToSheet(skor) {
